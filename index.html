@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071d3a">
+<meta name="description" content="Assistência técnica especializada FLTEC. Diagnóstico preciso e reparo confiável para seus equipamentos.">
+<title>FLTEC | Seu equipamento, de volta ao ritmo</title>
+<link rel="canonical" href="https://fltec.com.br/">
+
+<!-- Ícones -->
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<!-- Prévia ao compartilhar (WhatsApp, Facebook, Instagram, LinkedIn, X) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="FLTEC">
+<meta property="og:title" content="FLTEC | Seu equipamento, de volta ao ritmo">
+<meta property="og:description" content="Assistência técnica especializada. Diagnóstico preciso, reparo cuidadoso e avaliação transparente antes de qualquer reparo.">
+<meta property="og:url" content="https://fltec.com.br/">
+<meta property="og:image" content="https://fltec.com.br/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo FLTEC com o texto: Seu equipamento, de volta ao ritmo.">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Dados estruturados para o Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "FLTEC Assistência Técnica Especializada",
+  "url": "https://fltec.com.br/",
+  "logo": "https://fltec.com.br/img/fltec.png",
+  "image": "https://fltec.com.br/img/og-image.png",
+  "description": "Assistência técnica especializada: manutenção preventiva, reparo especializado, instalação e suporte.",
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/fltec.assistencia/",
+    "https://www.facebook.com/fltecassistencia/"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="js/fltec-logo.js?v=20261127" as="script">
+<script>
+  /* Classes de movimento antes da pintura (evita "piscar" de conteúdo) */
+  (function (d) {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) d.classList.add('motion', 'fly');
+  })(document.documentElement);
+</script>
+<style>
+  /* ============ Tokens ============ */
+  :root {
+    --navy: #071d3a;
+    --navy-deep: #04132a;
+    --navy-soft: #0e2b52;
+    --ink: #10243b;
+    --blue: #2b9cdb;
+    --blue-soft: #7cc6ee;
+    --orange: #ec9b16;
+    --orange-deep: #c97f06;
+    --green: #35a329;
+    --mist: #f3f7fa;
+    --line: #dce7ee;
+    --muted: #5a6b80;
+    --white: #fff;
+
+    --lean: -9deg;
+    --unlean: 9deg;
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+    --ease-spring: cubic-bezier(.3, 1.5, .5, 1);
+    --shadow-lg: 0 30px 60px -20px rgba(4, 19, 42, .45);
+    --container: 1180px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--white);
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  img { height: auto; }
+  p { margin: 0; }
+  h1, h2, h3 {
+    margin: 0;
+    font-style: italic;
+    font-stretch: 72%;
+    font-weight: 850;
+    line-height: .95;
+    letter-spacing: -.01em;
+    color: var(--navy);
+    text-wrap: balance;
+  }
+  h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+  h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+  .container { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
+
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--blue);
+    font-weight: 650;
+    font-size: .95rem;
+  }
+  .kicker::before {
+    content: "";
+    width: 22px;
+    height: 4px;
+    background: currentColor;
+    transform: skewX(var(--lean));
+  }
+
+  /* Estados iniciais da camada de movimento (só com JS de animação ativo) */
+  .motion [data-reveal], .motion [data-hero] { visibility: hidden; }
+
+  /* ============ Botões ============ */
+  .button {
+    --btn-bg: var(--orange);
+    --btn-fg: var(--navy);
+    --mx: 0px; --my: 0px; --press: 1;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 26px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font: inherit;
+    font-weight: 750;
+    font-size: .95rem;
+    line-height: 1;
+    cursor: pointer;
+    transform: translate(var(--mx), var(--my)) skewX(var(--lean)) scale(var(--press));
+    box-shadow: 0 10px 24px -10px rgba(236, 155, 22, .6);
+    transition: box-shadow .3s var(--ease-out), filter .3s;
+  }
+  .button > span { display: inline-flex; align-items: center; gap: 10px; transform: skewX(var(--unlean)); }
+  .button svg { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
+  .button:hover { box-shadow: 0 16px 30px -10px rgba(236, 155, 22, .75); filter: brightness(1.05); }
+  .button:hover svg { transform: translate(2px, -2px); }
+  .button--dark { --btn-bg: var(--navy); --btn-fg: #fff; box-shadow: 0 10px 24px -12px rgba(4, 19, 42, .6); }
+  .button--dark:hover { box-shadow: 0 16px 30px -12px rgba(4, 19, 42, .75); filter: brightness(1.25); }
+  .button--ghost { --btn-bg: transparent; --btn-fg: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .28); }
+  .button--ghost:hover { box-shadow: inset 0 0 0 2px var(--orange); filter: none; }
+
+  /* ============ Barra superior + Cabeçalho ============ */
+  .topbar { background: var(--navy-deep); color: #9fb3c8; font-size: .82rem; }
+  .topbar .container { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; }
+  .topbar strong { color: #fff; font-weight: 600; }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 29, 58, .92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    transition: box-shadow .4s var(--ease-out);
+  }
+  .site-header.is-scrolled { box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .7); }
+  .scroll-progress {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange), #ffd27a);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .nav { height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+  .brand { display: flex; align-items: center; height: 80px; }
+  /* Caixa com a mesma proporção do SVG animado (viewBox 1880x1620) */
+  .brand-slot { position: relative; display: block; width: 132px; aspect-ratio: 1880 / 1620; transform: translateY(-6px); }
+  .logo-static { position: absolute; left: 3.19%; top: 19.75%; width: 93.14%; z-index: 1; }
+  .fly .logo-static { visibility: hidden; }
+
+  .nav-links { display: flex; align-items: center; gap: 34px; color: #c3d2e0; font-size: .95rem; font-weight: 550; }
+  .nav-links a:not(.button) { position: relative; padding: 6px 0; transition: color .25s; }
+  .nav-links a:not(.button)::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0) skewX(var(--lean));
+    transform-origin: left;
+    transition: transform .35s var(--ease-out);
+  }
+  .nav-links a:not(.button):hover { color: #fff; }
+  .nav-links a:not(.button):hover::after { transform: scaleX(1) skewX(var(--lean)); }
+  .menu-toggle { display: none; width: 44px; height: 44px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; }
+  .menu-toggle svg { width: 22px; height: 22px; margin: auto; }
+
+  /* Logo voador (fica fixo e viaja do hero até o cabeçalho conforme a rolagem) */
+  .fly-logo {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 60;
+    pointer-events: none;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .fly-logo.is-ready { opacity: 1; }
+  .fly-inner { width: 100%; height: 100%; transform-origin: 50% 58%; transition: filter .5s; }
+  .fly-logo.is-docked .fly-inner { filter: drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(43,156,219,.55)); }
+
+  /* ============ Hero ============ */
+  .hero-wrap { position: relative; background: var(--orange); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(56px, 7vw, 96px) 0 clamp(120px, 13vw, 160px);
+    background:
+      radial-gradient(900px 520px at 80% 35%, rgba(43, 156, 219, .22), transparent 60%),
+      var(--navy);
+    color: #c9d6e3;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 66px), 0 calc(100% - 10px));
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(32px, 5vw, 72px); }
+  .hero .kicker { color: var(--blue-soft); }
+  .hero h1 { color: #fff; font-size: clamp(3.4rem, 8vw, 7.2rem); line-height: .9; max-width: 9.5ch; }
+  .hero h1 .line { display: block; overflow: visible clip; padding-bottom: .06em; }
+  .hero h1 .line > span { display: inline-block; }
+  .hero h1 .line--accent { color: transparent; -webkit-text-stroke: 2px var(--orange); }
+  .hero-lead { max-width: 46ch; margin: 28px 0 36px; font-size: 1.15rem; color: #b8c8d8; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 30px; font-size: .92rem; color: #9fb3c8; }
+  .hero-note svg { width: 20px; height: 20px; color: var(--green); flex: none; }
+
+  .hero-visual { position: relative; }
+  .logo-stage { position: relative; width: min(100%, 580px); aspect-ratio: 1880 / 1620; margin-left: auto; cursor: pointer; }
+  .logo-stage::before {
+    content: "";
+    position: absolute;
+    left: 10%; right: 10%; top: 26%; bottom: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(43, 156, 219, .38), rgba(43, 156, 219, .08) 65%, transparent);
+  }
+  .logo-stage::after {
+    content: "";
+    position: absolute;
+    left: 14%; top: 16%;
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px dashed rgba(124, 198, 238, .22);
+  }
+  .logo-hint {
+    position: absolute;
+    right: 4%; bottom: -6px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: .8rem;
+    color: #7f95ab;
+  }
+  .logo-hint svg { width: 14px; height: 14px; color: var(--orange); }
+
+  /* ============ Faixa de confiança ============ */
+  .trust { position: relative; margin-top: -24px; }
+  .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .trust-item { display: flex; gap: 16px; align-items: flex-start; padding: 26px 28px; color: var(--muted); font-size: .95rem; }
+  .trust-item + .trust-item { border-left: 1px solid var(--line); }
+  .trust-item b { display: block; margin-bottom: 2px; color: var(--navy); font-size: 1.05rem; }
+  .badge {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px; height: 46px;
+    border-radius: 5px;
+    background: var(--tone-bg, #e7f5fc);
+    color: var(--tone, var(--blue));
+    transform: skewX(var(--lean));
+    transition: transform .45s var(--ease-spring);
+  }
+  .badge svg { width: 22px; height: 22px; transform: skewX(var(--unlean)); }
+  .tone-orange { --tone: var(--orange-deep); --tone-bg: #fff3dc; }
+  .tone-blue { --tone: #1a7fb8; --tone-bg: #e4f3fb; }
+  .tone-green { --tone: var(--green); --tone-bg: #e6f5e2; }
+
+  /* ============ Seções ============ */
+  .section { padding: clamp(80px, 10vw, 128px) 0; }
+  .section-head { display: grid; grid-template-columns: 1fr minmax(0, 400px); align-items: end; gap: 40px; margin-bottom: 56px; }
+  .section-head p { color: var(--muted); }
+
+  /* Serviços */
+  .services { background: var(--mist); }
+  .service-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+  .service {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.1fr) minmax(0, 1.3fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 34px 20px;
+    border-bottom: 1px solid #cfdde7;
+  }
+  .service::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fff;
+    box-shadow: 0 20px 40px -28px rgba(7, 29, 58, .35);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .5s var(--ease-out);
+  }
+  .service .badge { width: 58px; height: 58px; }
+  .service .badge svg { width: 26px; height: 26px; }
+  .service h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); transition: transform .5s var(--ease-out); }
+  .service p { color: var(--muted); max-width: 46ch; }
+  .service-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--navy);
+    font-weight: 700; font-size: .92rem;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 3px;
+  }
+  .service-cta svg { width: 15px; height: 15px; transition: transform .3s var(--ease-out); }
+  @media (hover: hover) {
+    .service:hover::before { transform: scaleX(1); }
+    .service:hover .badge { transform: skewX(var(--lean)) translateX(4px) rotate(-4deg); }
+    .service:hover h3 { transform: translateX(6px); }
+    .service:hover .service-cta svg { transform: translate(3px, -3px); }
+  }
+  .services-help { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; color: var(--muted); }
+  .services-help strong { color: var(--navy); }
+
+  /* Processo: scrollytelling com o cartão de acompanhamento */
+  .process { position: relative; background: var(--navy); color: #b8c8d8; }
+  .process h2 { color: #fff; }
+  .process .kicker { color: var(--blue-soft); }
+  .process .section-head p { color: #9fb3c8; }
+  .process-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 6vw, 96px); }
+  .process-track { position: relative; }
+  .process-steps { list-style: none; margin: 0; padding: 0; }
+  .process-track::before, .process-fill {
+    content: "";
+    position: absolute;
+    left: 45px; top: 46px; bottom: 46px;
+    width: 2px;
+  }
+  .process-track::before { background: repeating-linear-gradient(180deg, rgba(255,255,255,.22) 0 10px, transparent 10px 18px); }
+  .process-fill { background: var(--orange); transform: scaleY(0); transform-origin: top; }
+  .process-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 28px;
+    padding-bottom: clamp(48px, 12vh, 140px);
+    transition: opacity .5s var(--ease-out);
+  }
+  .process-step:last-child { padding-bottom: 0; }
+  .motion .process-step { opacity: .38; }
+  .motion .process-step.is-active { opacity: 1; }
+  .process-num {
+    position: relative;
+    display: grid; place-items: center;
+    width: 92px; height: 92px;
+    border-radius: 6px;
+    background: var(--navy-soft);
+    box-shadow: inset 0 0 0 2px rgba(124, 198, 238, .25);
+    color: var(--orange);
+    font-style: italic; font-stretch: 70%; font-weight: 900;
+    font-size: 3.4rem; line-height: 1;
+    transform: skewX(var(--lean));
+    transition: background-color .4s, color .4s, box-shadow .4s, transform .5s var(--ease-spring);
+  }
+  .process-num span { transform: skewX(var(--unlean)); }
+  .process-step.is-active .process-num { background: var(--orange); color: var(--navy); box-shadow: 0 14px 30px -12px rgba(236, 155, 22, .7); }
+  .motion .process-step.is-current .process-num { transform: skewX(var(--lean)) scale(1.06); }
+  .process-step h3 { color: #fff; margin: 10px 0 12px; }
+  .process-step p { max-width: 34ch; }
+  .process-aside { position: relative; }
+
+  /* Cartão de acompanhamento */
+  .tracker {
+    position: sticky;
+    top: 130px;
+    width: min(420px, 100%);
+    margin-left: auto;
+    padding: 26px 26px 22px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 16px 16px 0 rgba(43, 156, 219, .3), var(--shadow-lg);
+    transform: rotate(-2.5deg);
+  }
+  .tracker::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(43, 156, 219, .14), transparent 60%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  .tracker:hover::after { opacity: 1; }
+  .tracker-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px dashed var(--line); }
+  .tracker-head small { display: block; color: var(--muted); font-size: .8rem; }
+  .tracker-head strong { display: block; font-stretch: 80%; font-style: italic; font-weight: 800; font-size: 1.45rem; line-height: 1.1; color: var(--navy); }
+  .tracker-tag { flex: none; padding: 5px 12px; border-radius: 3px; background: #e7f5fc; color: #1a7fb8; font-size: .78rem; font-weight: 700; transform: skewX(var(--lean)); }
+  .tracker-tag span { display: inline-block; transform: skewX(var(--unlean)); }
+
+  .steps { list-style: none; margin: 18px 0 20px; padding: 0; }
+  .step { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding-bottom: 18px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before, .step::after { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; }
+  .step::before { background: var(--line); }
+  .step::after { background: var(--green); transform: scaleY(0); transform-origin: top; transition: transform .6s var(--ease-out); }
+  .step.is-done::after { transform: scaleY(1); }
+  .step:last-child::before, .step:last-child::after { display: none; }
+  .step-dot {
+    position: relative;
+    display: grid; place-items: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: #fff;
+    color: #fff;
+    transition: background-color .35s, border-color .35s;
+  }
+  .step-dot svg { width: 14px; height: 14px; opacity: 0; transform: scale(.3); transition: opacity .3s, transform .45s var(--ease-spring); }
+  .step.is-done .step-dot { background: var(--green); border-color: var(--green); }
+  .step.is-done .step-dot svg { opacity: 1; transform: none; }
+  .step.is-current .step-dot { border-color: var(--blue); }
+  .step.is-current .step-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); position: absolute; }
+  .step.is-current .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 2px solid var(--blue);
+    animation: ring 1.6s var(--ease-out) infinite;
+  }
+  @keyframes ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.9); opacity: 0; } }
+  .step b { display: block; font-weight: 700; color: var(--navy); line-height: 1.3; transition: color .35s; }
+  .step span { font-size: .86rem; color: var(--muted); }
+  .step.is-pending b { color: #93a4b5; }
+  .tracker-link { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 6px; background: var(--mist); color: var(--navy); font-weight: 700; font-size: .92rem; transition: background-color .25s; }
+  .tracker-link svg { width: 18px; height: 18px; color: var(--blue); transition: transform .3s var(--ease-out); }
+  .tracker-link:hover { background: #e7f5fc; }
+  .tracker-link:hover svg { transform: translate(3px, -3px); }
+
+  /* Avaliações */
+  .reviews-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 7vw, 96px); align-items: start; }
+  .score { position: sticky; top: 120px; }
+  .score-number { display: flex; align-items: flex-end; gap: 18px; margin: 28px 0 10px; }
+  .score-number strong { font-style: italic; font-stretch: 68%; font-weight: 900; font-size: clamp(6rem, 12vw, 9.5rem); line-height: .8; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .stars { display: flex; gap: 3px; color: var(--orange); }
+  .stars svg { width: 22px; height: 22px; }
+  .score-meta { color: var(--muted); }
+  .score-meta b { color: var(--navy); }
+  .score p.lead { margin-top: 20px; color: var(--muted); max-width: 40ch; }
+  .google-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; color: var(--navy); font-weight: 700; border-bottom: 2px solid var(--orange); padding-bottom: 4px; }
+  .google-link svg { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
+  .google-link:hover svg { transform: translate(3px, -3px); }
+
+  .quotes { display: grid; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  .quote {
+    position: relative;
+    padding: 30px 32px 26px 36px;
+    border-radius: 8px;
+    background: var(--mist);
+    border-left: 5px solid var(--q, var(--blue));
+    transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+  }
+  .quote:nth-child(2) { --q: var(--orange); margin-left: clamp(0px, 4vw, 48px); }
+  .quote:nth-child(3) { --q: var(--green); }
+  @media (hover: hover) { .quote:hover { transform: translateX(-6px); box-shadow: 0 20px 40px -28px rgba(7, 29, 58, .4); } }
+  .quote blockquote { margin: 12px 0 16px; font-style: italic; font-stretch: 85%; font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.25; color: var(--navy); }
+  .quote .stars svg { width: 16px; height: 16px; }
+  .quote cite { font-style: normal; font-size: .9rem; color: var(--muted); }
+  .quote cite b { color: var(--ink); }
+
+  /* Contato */
+  .contact { padding: 0 0 clamp(80px, 10vw, 120px); }
+  .contact-box {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+    padding: clamp(40px, 6vw, 72px) clamp(28px, 6vw, 72px);
+    border-radius: 10px;
+    background: var(--orange);
+  }
+  .contact-stripe {
+    position: absolute;
+    top: -10%; bottom: -10%;
+    right: 18%;
+    width: 120px;
+    background: rgba(255, 255, 255, .14);
+    transform: skewX(var(--lean));
+    pointer-events: none;
+  }
+  .contact-box h2 { position: relative; z-index: 1; max-width: 14ch; }
+  .contact-box p { position: relative; z-index: 1; margin-top: 16px; color: #5d430e; font-size: 1.1rem; }
+  .contact-actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; }
+
+  /* Rodapé */
+  .site-footer { padding: 72px 0 28px; background: var(--navy-deep); color: #93a8bd; font-size: .95rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 56px; padding-bottom: 56px; }
+  .footer-brand img { width: 150px; margin-bottom: 20px; }
+  .footer-brand p { max-width: 32ch; }
+  .site-footer h3 { margin-bottom: 18px; font-size: 1.35rem; color: #fff; }
+  .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .footer-links a { color: #c3d2e0; transition: color .25s; }
+  .footer-links a:hover { color: #fff; }
+  .hours dt { color: #fff; font-weight: 600; }
+  .hours dd { margin: 0 0 12px; }
+  .copyright { padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .85rem; }
+
+  /* ============ Responsivo ============ */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .logo-stage { width: min(78%, 420px); margin: 0 auto; }
+    .logo-hint { display: none; }
+    .service { grid-template-columns: 58px 1fr; gap: 14px 22px; }
+    .service p { grid-column: 2; }
+    .service-cta { grid-column: 2; justify-self: start; }
+    .process-layout { grid-template-columns: 1fr; }
+    .tracker { position: relative; top: 0; margin: 0 auto; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .score { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 780px) {
+    .container { width: calc(100% - 36px); }
+    .topbar span { display: none; }
+    .topbar .container { justify-content: center; }
+    .nav { height: 68px; }
+    .brand { height: 68px; }
+    .brand-slot { width: 96px; transform: translateY(-6px); }
+    .menu-toggle { display: grid; }
+    .nav-links {
+      position: absolute;
+      top: 68px; left: 0; right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 16px 18px 24px;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .5);
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links a:not(.button) { padding: 12px 4px; font-size: 1.1rem; }
+    .nav-links .button { margin-top: 8px; }
+    .hero h1 { font-size: clamp(3.2rem, 15vw, 4.6rem); }
+    .trust { margin-top: 0; }
+    .trust-row { grid-template-columns: 1fr; }
+    .trust-item { padding: 18px 0; }
+    .trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line); }
+    .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
+    .service { padding: 28px 0; }
+    .services-help { flex-direction: column; align-items: flex-start; }
+    .process-step { grid-template-columns: 72px 1fr; gap: 20px; padding-bottom: 44px; }
+    .process-num { width: 72px; height: 72px; font-size: 2.6rem; }
+    .process-track::before, .process-fill { left: 35px; top: 36px; bottom: 36px; }
+    .tracker { transform: rotate(-1.5deg); }
+    .quote:nth-child(2) { margin-left: 0; }
+    .contact-box { grid-template-columns: 1fr; }
+    .contact-actions { flex-direction: row; flex-wrap: wrap; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 6.3-6.3"/><path d="M14.7 6.3 13 4.6a4 4 0 0 0-5.3 5.3L3 14.6 6.4 18l4.7-4.7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14.5l2 2 4-4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m11 7.5-1.5 3h3L11 13.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9L12 2.8Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 14h6.5L9 22l11-13h-6.6L13.5 2Z"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="container">
+    <strong>Atendimento especializado para o seu equipamento</strong>
+    <span>Seg a sex, 8h às 18h. Sábado, 8h às 12h</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <nav class="container nav" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="FLTEC, ir para o início">
+      <span class="brand-slot" id="brandSlot"><img class="logo-static" src="img/fltec.png" alt="FLTEC" width="1751" height="1244"></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+    <div class="nav-links" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato" class="button" data-magnetic><span>Agendar atendimento</span></a>
+    </div>
+  </nav>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="kicker" data-hero>Assistência técnica especializada</div>
+          <h1>
+            <span class="line"><span data-hero>Seu equipamento,</span></span>
+            <span class="line line--accent"><span data-hero>de volta ao ritmo.</span></span>
+          </h1>
+          <p class="hero-lead" data-hero>Diagnóstico preciso, reparo cuidadoso e atendimento que respeita o seu tempo. Conte com a FLTEC para resolver sem complicação.</p>
+          <div class="hero-actions">
+            <a class="button" data-hero data-magnetic href="https://app.fltec.com.br/index.php/mine"><span>Solicitar orçamento <svg><use href="#i-arrow"/></svg></span></a>
+            <a class="button button--ghost" data-hero data-magnetic href="#processo"><span>Ver como funciona</span></a>
+          </div>
+          <p class="hero-note" data-hero><svg><use href="#i-shield"/></svg> Avaliação transparente antes de qualquer reparo</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-stage" id="heroLogoSlot" aria-hidden="true">
+            <img class="logo-static" src="img/fltec.png" alt="" width="1751" height="1244">
+          </div>
+          <p class="logo-hint" data-hero aria-hidden="true"><svg><use href="#i-bolt"/></svg> passe o mouse no logo</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONFIANÇA -->
+  <div class="trust">
+    <div class="container trust-row">
+      <div class="trust-item" data-reveal>
+        <div class="badge tone-blue"><svg><use href="#i-clock"/></svg></div>
+        <div><b>Agilidade no diagnóstico</b>Mais clareza desde o início</div>
+      </div>
+      <div class="trust-item" data-reveal>
+        <div class="badge tone-orange"><svg><use href="#i-tool"/></svg></div>
+        <div><b>Profissionais experientes</b>Cuidado técnico em cada detalhe</div>
+      </div>
+      <div class="trust-item" data-reveal>
+        <div class="badge tone-green"><svg><use href="#i-hand"/></svg></div>
+        <div><b>Compromisso com você</b>Serviço feito para durar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section class="section services" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <div class="kicker">O que fazemos</div>
+          <h2>Soluções para manter tudo funcionando.</h2>
+        </div>
+        <p data-reveal>Da manutenção preventiva ao reparo especializado, cuidamos do seu equipamento com técnica e responsabilidade.</p>
+      </div>
+
+      <ul class="service-list">
+        <li class="service" data-reveal>
+          <div class="badge tone-orange"><svg><use href="#i-calendar"/></svg></div>
+          <h3>Manutenção preventiva</h3>
+          <p>Evite imprevistos e prolongue a vida útil do seu equipamento com revisões planejadas.</p>
+          <a class="service-cta" href="https://app.fltec.com.br/index.php/mine">Pedir orçamento <svg><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="service" data-reveal>
+          <div class="badge tone-blue"><svg><use href="#i-chip"/></svg></div>
+          <h3>Reparo especializado</h3>
+          <p>Identificamos a causa do problema e aplicamos a solução certa, sem atalhos.</p>
+          <a class="service-cta" href="https://app.fltec.com.br/index.php/mine">Pedir orçamento <svg><use href="#i-arrow"/></svg></a>
+        </li>
+        <li class="service" data-reveal>
+          <div class="badge tone-green"><svg><use href="#i-plug"/></svg></div>
+          <h3>Instalação e suporte</h3>
+          <p>Orientação técnica para instalar, configurar e aproveitar melhor seus dispositivos.</p>
+          <a class="service-cta" href="https://app.fltec.com.br/index.php/mine">Pedir orçamento <svg><use href="#i-arrow"/></svg></a>
+        </li>
+      </ul>
+
+      <div class="services-help" data-reveal>
+        <p><strong>Não sabe qual solução precisa?</strong> Nossa equipe ajuda você a encontrar o caminho.</p>
+        <a class="button button--dark" data-magnetic href="https://app.fltec.com.br/index.php/mine"><span>Falar com a equipe <svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="section process" id="processo">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <div class="kicker">Sem complicação</div>
+          <h2>Resolver pode ser simples.</h2>
+        </div>
+        <p data-reveal>Você só aprova o reparo depois de saber exatamente o que será feito e quanto vai custar.</p>
+      </div>
+
+      <div class="process-layout">
+        <div class="process-track">
+          <span class="process-fill" aria-hidden="true"></span>
+          <ol class="process-steps">
+          <li class="process-step" data-stage="1">
+            <div class="process-num"><span>1</span></div>
+            <div>
+              <h3>Conte o que aconteceu</h3>
+              <p>Você fala com nossa equipe e explica o problema do seu jeito.</p>
+            </div>
+          </li>
+          <li class="process-step" data-stage="2">
+            <div class="process-num"><span>2</span></div>
+            <div>
+              <h3>Receba um diagnóstico</h3>
+              <p>Avaliamos o equipamento e apresentamos tudo com transparência.</p>
+            </div>
+          </li>
+          <li class="process-step" data-stage="4">
+            <div class="process-num"><span>3</span></div>
+            <div>
+              <h3>Volte à sua rotina</h3>
+              <p>Após sua aprovação, fazemos o reparo e devolvemos tudo funcionando.</p>
+            </div>
+          </li>
+          </ol>
+        </div>
+
+        <div class="process-aside">
+          <aside class="tracker" id="tracker" aria-label="Exemplo de acompanhamento na área do cliente">
+            <div class="tracker-head">
+              <div>
+                <small>Área do cliente</small>
+                <strong>Acompanhe cada etapa do seu equipamento</strong>
+              </div>
+              <div class="tracker-tag"><span>Exemplo</span></div>
+            </div>
+            <ol class="steps">
+              <li class="step is-done">
+                <div class="step-dot"><svg><use href="#i-check"/></svg></div>
+                <div><b>Recebido na bancada</b><span>Equipamento registrado</span></div>
+              </li>
+              <li class="step is-done">
+                <div class="step-dot"><svg><use href="#i-check"/></svg></div>
+                <div><b>Diagnóstico concluído</b><span>Orçamento enviado para aprovação</span></div>
+              </li>
+              <li class="step is-current">
+                <div class="step-dot"><svg><use href="#i-check"/></svg></div>
+                <div><b>Reparo em andamento</b><span>Você aprovou, nós executamos</span></div>
+              </li>
+              <li class="step is-pending">
+                <div class="step-dot"><svg><use href="#i-check"/></svg></div>
+                <div><b>Pronto para retirada</b><span>Testado e com garantia</span></div>
+              </li>
+            </ol>
+            <a class="tracker-link" href="https://app.fltec.com.br/index.php/mine">
+              Entrar na área do cliente <svg><use href="#i-arrow"/></svg>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALIAÇÕES -->
+  <section class="section reviews" id="avaliacoes">
+    <div class="container reviews-grid">
+      <div class="score" data-reveal>
+        <div class="kicker">Avaliações reais no Google</div>
+        <h2>Quem conhece, recomenda.</h2>
+        <div class="score-number">
+          <strong id="scoreValue">5,0</strong>
+          <div>
+            <div class="stars" role="img" aria-label="5 de 5 estrelas">
+              <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+            </div>
+            <div class="score-meta"><b>12 avaliações</b> no Google</div>
+          </div>
+        </div>
+        <p class="lead">Nota máxima de clientes que já confiaram o equipamento à FLTEC.</p>
+        <a class="google-link" href="https://www.google.com/search?kgmid=%2Fg%2F11rcww5l8w&amp;q=FLTEC+ASSIST%C3%8ANCIA+T%C3%89CNICA+ESPECIALIZADA" target="_blank" rel="noopener">Ver todas as avaliações <svg><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <ul class="quotes">
+        <li class="quote" data-reveal>
+          <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“Atendimento ótimo, pontualidade e ótimo serviço. Super indico.”</blockquote>
+          <cite><b>Makson Souza</b>, no Google</cite>
+        </li>
+        <li class="quote" data-reveal>
+          <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“O Felipe é um cara profissional e gente boa.”</blockquote>
+          <cite><b>Thiago F.</b>, no Google</cite>
+        </li>
+        <li class="quote" data-reveal>
+          <div class="stars" role="img" aria-label="5 de 5 estrelas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <blockquote>“Muito bom, entrega o que diz.”</blockquote>
+          <cite><b>Viviane Fernandes</b>, no Google</cite>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato">
+    <div class="container contact-box" data-reveal>
+      <span class="contact-stripe" aria-hidden="true"></span>
+      <div>
+        <h2>Vamos colocar seu equipamento de volta no jogo?</h2>
+        <p>Fale com a FLTEC e descubra o próximo passo.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button button--dark" data-magnetic href="https://app.fltec.com.br/index.php/mine"><span>Agendar atendimento <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="button button--dark" data-magnetic href="https://www.google.com/maps/search/?api=1&amp;query=FLTEC+Assist%C3%AAncia+T%C3%A9cnica" target="_blank" rel="noopener"><span>Encontrar no mapa <svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="img/fltec.png" alt="FLTEC" width="1751" height="1244">
+        <p>Assistência técnica especializada para você seguir em frente.</p>
+      </div>
+      <div>
+        <h3>Fale com a FLTEC</h3>
+        <ul class="footer-links">
+          <li><a href="https://app.fltec.com.br/index.php/mine">Área do cliente</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=FLTEC+Assist%C3%AAncia+T%C3%A9cnica" target="_blank" rel="noopener">Encontrar no mapa</a></li>
+          <li><a href="https://www.instagram.com/fltec.assistencia/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/fltecassistencia/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Horário</h3>
+        <dl class="hours">
+          <dt>Segunda a sexta</dt><dd>8h às 18h</dd>
+          <dt>Sábado</dt><dd>8h às 12h</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="copyright">© 2026 FLTEC. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script src="js/fltec-logo.js?v=20261127"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/main.js?v=20261127"></script>
+</body>
+</html>
